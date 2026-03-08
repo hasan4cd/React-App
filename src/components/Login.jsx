@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./Login.module.css";
 import { auth } from "../firebaseConfig";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CheckSquare, Eye, EyeOff, Square } from 'lucide-react';
 
 function Login() {
@@ -99,7 +99,7 @@ function Login() {
                     <p className={styles.orText}>Or</p>
 
                     <div className={styles.signupBox}>
-                        <a href="/signup" className={styles.signupLink}>Sign up</a>
+                        <Link to="/signup" className={styles.signupLink}>Sign up</Link>
                     </div>
                 </form>
             </div>
