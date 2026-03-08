@@ -1,0 +1,657 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    height: 100dvh;
+    width: 100%;
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+/* HEADER */
+.header {
+    background-color: #008000;
+    color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.headerLeft span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+}
+
+.menuToggle {
+    display: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.menuToggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.profileCircle {
+    width: 35px;
+    height: 35px;
+    background-color: #ccc;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+}
+
+.profileCircle:hover {
+    opacity: 0.9;
+}
+
+.profileCircle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* LAYOUT BODY */
+.layoutBody {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    overflow-y: auto;
+    transition: transform 0.25s ease;
+    z-index: 20;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebarOpen {
+    transform: translateX(0);
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.sidebarBackdrop {
+    display: none;
+}
+
+.navSection {
+    border-bottom: 1px solid #eef2f7;
+}
+
+.navItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    color: #1f2937;
+    border: none;
+    background-color: transparent;
+    font: inherit;
+    text-align: left;
+}
+
+.navItem:hover,
+.navItemOpen {
+    background: #f3f7f3;
+    color: #14532d;
+}
+
+.navItemOpen {
+    border-bottom: 1px solid #e3ece3;
+}
+
+.navItem:focus-visible {
+    outline: 2px solid #8cc28c;
+    outline-offset: -2px;
+}
+
+.navItemLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navIconBox {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf5ed;
+    color: #1f6a1f;
+    flex-shrink: 0;
+}
+
+.navTitle {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.chevronIcon {
+    color: #6b7280;
+    transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+.dropdownPanel {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.2s ease;
+}
+
+.dropdownOpen {
+    max-height: 220px;
+    opacity: 1;
+    padding: 8px 16px 12px;
+}
+
+.dropdownButton {
+    width: 100%;
+    border: 1px solid #d7dee8;
+    background: #fff;
+    color: #334155;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdownButton:hover {
+    background: #f8fafc;
+    border-color: #c6d2df;
+    color: #0f172a;
+}
+
+.dropdownButtonActive {
+    background: #e8f4e8;
+    border-color: #99c79f;
+    color: #14532d;
+}
+
+.dropdownButton:focus-visible {
+    outline: 2px solid #8cc28c;
+    outline-offset: 1px;
+}
+
+/* MAIN CONTENT */
+.mainContent {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mainContent::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.tableTitle {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.actionRow {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.addBtn {
+    background-color: #008000;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.addBtn:hover {
+    opacity: 0.9;
+}
+
+.routeCard {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.routeDescription {
+    font-size: 15px;
+    color: #475569;
+    margin: 0;
+}
+
+.routeActions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.routeBtn {
+    background: #166534;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.routeBtn:hover {
+    background: #14532d;
+}
+
+/* TABLE STYLES */
+.tableContainer {
+    background-color: white;
+    border: 1px solid #dfdfdf;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.table th {
+    text-align: left;
+    padding: 20px 16px;
+    border-bottom: 1px solid #d7d7d7;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 20px 16px;
+    border-bottom: 1px solid #d7d7d7;
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f4f4f4;
+}
+
+.table tr:hover {
+    background-color: #ededed;
+}
+
+.checkboxCell {
+    width: 48px;
+    color: #008000;
+}
+
+.checkboxBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #008000;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.checkboxBtn:focus-visible {
+    outline: 2px solid #8cc28c;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.idCell {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 24px;
+    color: #4b5563;
+    font-size: 16px;
+    flex-wrap: wrap;
+}
+
+.pageControls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.arrowIcon {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.rowsControl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selectWrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@media (max-width: 1200px) {
+    .mainContent {
+        padding: 24px 20px;
+    }
+
+    .tableTitle {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .header {
+        padding: 0 14px;
+    }
+
+    .headerLeft {
+        font-size: 16px;
+        gap: 8px;
+    }
+
+    .menuToggle {
+        display: inline-flex;
+    }
+
+    .sidebarBackdrop {
+        display: block;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100vw;
+        height: calc(100dvh - 60px);
+        background: rgba(15, 23, 42, 0.35);
+        border: none;
+        padding: 0;
+        margin: 0;
+        z-index: 15;
+    }
+
+    .sidebar {
+        width: 280px;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        height: calc(100dvh - 60px);
+        transform: translateX(-100%);
+        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.2);
+    }
+
+    .sidebar.sidebarOpen {
+        transform: translateX(0);
+    }
+
+    .mainContent {
+        padding: 20px 14px 24px;
+    }
+
+    .dropdownOpen {
+        max-height: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: 56px;
+    }
+
+    .headerLeft {
+        font-size: 14px;
+    }
+
+    .profileCircle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sidebarBackdrop {
+        top: 56px;
+        height: calc(100dvh - 56px);
+    }
+
+    .sidebar {
+        top: 56px;
+        height: calc(100dvh - 56px);
+        width: 270px;
+    }
+
+    .mainContent {
+        padding: 16px 12px 20px;
+    }
+
+    .tableTitle {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+
+    .actionRow {
+        margin-bottom: 14px;
+    }
+
+    .table th,
+    .table td {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+
+    .idCell {
+        font-size: 12px;
+    }
+
+    .pagination {
+        justify-content: flex-start;
+        gap: 14px;
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .table {
+        min-width: 0;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .table tbody tr {
+        display: block;
+        border: 1px solid #d8dde3;
+        border-radius: 10px;
+        background: #ffffff !important;
+        padding: 8px 10px;
+    }
+
+    .table tr:hover {
+        background: #ffffff !important;
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #e5e7eb;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .table td:last-child {
+        border-bottom: none;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #0f172a;
+        min-width: 88px;
+        margin-right: 8px;
+    }
+
+    .table td[data-label=""] {
+        display: block;
+        text-align: center;
+        border-bottom: none;
+        padding: 12px 0;
+    }
+
+    .table td[data-label=""]::before {
+        content: none;
+    }
+
+    .checkboxCell {
+        display: none !important;
+    }
+
+    .idCell {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .headerLeft span {
+        max-width: 165px;
+    }
+
+    .mainContent {
+        padding: 14px 10px 16px;
+    }
+
+    .tableTitle {
+        font-size: 21px;
+    }
+
+    .actionRow {
+        justify-content: stretch;
+    }
+
+    .addBtn {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
+    .routeCard {
+        padding: 14px;
+    }
+
+    .routeBtn {
+        width: 100%;
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .pageControls {
+        align-self: flex-end;
+    }
+}
