@@ -345,7 +345,7 @@ function StudentList() {
                         {isSidebarOpen ? <X size={18} /> : <Menu size={18} />}
                     </button>
                     <GraduationCap size={24} />
-                    <span>Learning Managememnt System</span>
+                    <span>Learning Management System</span>
                 </div>
                 <div className={styles.headerRight}>
                     <button
@@ -354,7 +354,7 @@ function StudentList() {
                         onClick={handleLogout}
                         title="Logout"
                     >
-                        R
+                        L
                     </button>
                 </div>
             </header>
